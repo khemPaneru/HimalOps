@@ -94,3 +94,8 @@ Adds saved dashboard view preferences, card visibility/reordering and reset, com
 ## V8.4 visual refinement
 
 Product-specific chrome, compact type and tables, colored icon accents, responsive header, consistent card layout, Intune shortcuts and an original Purview-inspired landing banner. Both guest and cloud preview share the presentation layer. No authentication, Supabase schema, storage keys or policy logic changed. Local Chromium test (inlined guest assets, restricted browser storage): all 134 navigation entries rendered without exceptions, added Intune and Purview links navigated correctly, and mobile render checked. Live cloud sign-in and sync should be checked after deployment. References: https://fluent2.microsoft.design/typography ; https://fluent2.microsoft.design/color/ ; https://learn.microsoft.com/en-us/entra/fundamentals/entra-admin-center ; https://learn.microsoft.com/en-us/purview/purview-portal ; https://learn.microsoft.com/en-us/intune/fundamentals/tutorial-admin-center-walkthrough . Independent simulator, not an actual Microsoft portal.
+
+
+## V8.5 independent administration UI
+
+Adds separate Entra user and Intune device detail navigation, functional inventory column visibility (browser-local), action icons, compact command bars and improved responsive header. Retains the HimalOps lab identifier and independent account sign-in. Existing tenant model, database and authentication are unchanged. Static JavaScript syntax checked; browser and authenticated regression tests are pending. Design references: https://learn.microsoft.com/en-us/entra/identity/users/users-search-enhanced ; https://learn.microsoft.com/en-us/intune/device-management/overview ; https://fluent2.microsoft.design/design-tokens . Not a Microsoft tenant.
