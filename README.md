@@ -84,3 +84,8 @@ Verification: Chromium `tests/v8-preview.py`, `tests/fluent-ui.py`, `tests/works
 Uses Fluent web type roles (12/16 captions, 14/20 body, 16/22 subtitles, 20/26 sections, 24/32 page titles and 32/40 metrics). Consistent font weights, sentence-case simulation badge, table headers, form labels, command bars, readable secondary text, and visible keyboard focus. Segoe UI is used when installed; no fonts or Microsoft assets are distributed. Existing V7 storage key and all policy logic are retained. The simulation identification remains visible.
 
 References: [Fluent typography](https://fluent2.microsoft.design/typography), [Fluent content design](https://fluent2.microsoft.design/content-design), [Intune device management](https://learn.microsoft.com/en-us/intune/device-management/overview). This is not a pixel-exact copy or a live Microsoft tenant.
+
+
+## V8.3 dashboard and navigation
+
+Adds saved dashboard view preferences, card visibility/reordering and reset, compact card layout, expanded navigation shortcuts, local support requests (create, resolve, reopen), fictional message center read/unread state, and inventory-based department usage reports. These are local simulation workflows, not Microsoft support or real service messages/usage telemetry. Existing tenant storage key and policy engines remain unchanged. Tested dashboard controls and rendering of 134 navigation entries in Chromium. Microsoft reference: https://learn.microsoft.com/en-us/microsoft-365/admin/admin-overview/admin-center-overview .

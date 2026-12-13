@@ -1,0 +1,12 @@
+/* V8.3 compact dashboard and accessible card controls */
+body[data-center="Microsoft 365"] .m365-grid{align-items:start;grid-auto-rows:auto;gap:12px}
+body[data-center="Microsoft 365"] .m365-grid>.fl-panel{grid-row:auto!important;min-height:0!important;height:auto}
+body[data-center="Microsoft 365"] .fl-panel-body{padding:12px 16px;min-height:0}
+body[data-center="Microsoft 365"] .fl-panel-body h3{font-size:14px;line-height:20px;font-weight:600}
+body[data-center="Microsoft 365"] .fl-panel-body p{margin:6px 0 10px}
+body[data-center="Microsoft 365"] .fl-panel-footer{padding:8px 12px;min-height:0}
+body[data-center="Microsoft 365"] .fl-panel>h2{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;min-height:36px}
+.fl-home-command{flex-wrap:wrap;min-height:40px}.fl-home-command select{width:auto;min-width:135px}.fl-home-command .fl-tenant-right{margin-left:auto}
+.dash-menu{position:relative;font-size:14px;font-weight:400}.dash-menu summary{cursor:pointer;list-style:none;padding:2px 6px;font-size:20px;line-height:20px}.dash-menu>div{position:absolute;right:0;top:100%;min-width:140px;background:#fff;border:1px solid #d1d1d1;box-shadow:0 3px 12px #0002;z-index:10}.dash-menu button{display:block;width:100%;text-align:left;white-space:nowrap}
+.dash-add{background:#fff;border:1px solid #ddd;padding:12px;margin:12px 0}.dash-add>div,.dash-quick{display:flex;flex-wrap:wrap;gap:8px}.dash-quick h2{flex-basis:100%}.dash-quick{padding:12px;background:white;border:1px solid #ddd}.dash-nav-extra{padding:4px 8px}.dash-nav-extra button{display:flex;width:100%;text-align:left;justify-content:flex-start}.dash-add[hidden],.m365-grid[hidden],.m365-grid>.fl-panel[hidden]{display:none!important}
+#dash-subject,#dash-details{display:block;width:min(100%,620px);margin:4px 0 12px;padding:8px}#dash-details{min-height:90px}
