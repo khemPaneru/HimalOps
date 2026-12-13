@@ -104,3 +104,8 @@ Adds separate Entra user and Intune device detail navigation, functional invento
 ## V8.6 focused workflow refinements
 
 Active users and Entra All users gain working filter sets (license, guest, enabled/blocked and global admins), department filtering, initials and counts. Intune All devices gains platform and compliance filters. Microsoft 365 links to existing bulk creation and has a vertical stepper for the existing three-step onboarding wizard. The fictional tenant, RLS, cloud sign-in, storage key and policy actions remain unchanged. The onboarding wizard is still simplified: no real passwords or service-plan/role assignment step. Static JS syntax passed; live browser checks are pending. Reference: https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/add-users ; https://learn.microsoft.com/en-us/entra/identity/users/users-search-enhanced ; https://learn.microsoft.com/en-us/intune/device-management/overview .
+
+
+## V8.7 policy workspace
+
+Independent training UI: reorganizes the existing Conditional Access, Windows compliance, and settings catalog editors into named sections with section navigation and a read-only live review. No new settings or policy semantics are claimed. Existing form IDs, inputs, submit handlers, approval workflows, authentication and tenant storage remain in place. Static JavaScript syntax checked; live browser regression tests pending. Reference: https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-policies and https://learn.microsoft.com/intune/intune-service/configuration/settings-catalog .
