@@ -89,3 +89,8 @@ References: [Fluent typography](https://fluent2.microsoft.design/typography), [F
 ## V8.3 dashboard and navigation
 
 Adds saved dashboard view preferences, card visibility/reordering and reset, compact card layout, expanded navigation shortcuts, local support requests (create, resolve, reopen), fictional message center read/unread state, and inventory-based department usage reports. These are local simulation workflows, not Microsoft support or real service messages/usage telemetry. Existing tenant storage key and policy engines remain unchanged. Tested dashboard controls and rendering of 134 navigation entries in Chromium. Microsoft reference: https://learn.microsoft.com/en-us/microsoft-365/admin/admin-overview/admin-center-overview .
+
+
+## V8.4 visual refinement
+
+Product-specific chrome, compact type and tables, colored icon accents, responsive header, consistent card layout, Intune shortcuts and an original Purview-inspired landing banner. Both guest and cloud preview share the presentation layer. No authentication, Supabase schema, storage keys or policy logic changed. Local Chromium test (inlined guest assets, restricted browser storage): all 134 navigation entries rendered without exceptions, added Intune and Purview links navigated correctly, and mobile render checked. Live cloud sign-in and sync should be checked after deployment. References: https://fluent2.microsoft.design/typography ; https://fluent2.microsoft.design/color/ ; https://learn.microsoft.com/en-us/entra/fundamentals/entra-admin-center ; https://learn.microsoft.com/en-us/purview/purview-portal ; https://learn.microsoft.com/en-us/intune/fundamentals/tutorial-admin-center-walkthrough . Independent simulator, not an actual Microsoft portal.
