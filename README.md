@@ -99,3 +99,8 @@ Product-specific chrome, compact type and tables, colored icon accents, responsi
 ## V8.5 independent administration UI
 
 Adds separate Entra user and Intune device detail navigation, functional inventory column visibility (browser-local), action icons, compact command bars and improved responsive header. Retains the HimalOps lab identifier and independent account sign-in. Existing tenant model, database and authentication are unchanged. Static JavaScript syntax checked; browser and authenticated regression tests are pending. Design references: https://learn.microsoft.com/en-us/entra/identity/users/users-search-enhanced ; https://learn.microsoft.com/en-us/intune/device-management/overview ; https://fluent2.microsoft.design/design-tokens . Not a Microsoft tenant.
+
+
+## V8.6 focused workflow refinements
+
+Active users and Entra All users gain working filter sets (license, guest, enabled/blocked and global admins), department filtering, initials and counts. Intune All devices gains platform and compliance filters. Microsoft 365 links to existing bulk creation and has a vertical stepper for the existing three-step onboarding wizard. The fictional tenant, RLS, cloud sign-in, storage key and policy actions remain unchanged. The onboarding wizard is still simplified: no real passwords or service-plan/role assignment step. Static JS syntax passed; live browser checks are pending. Reference: https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/add-users ; https://learn.microsoft.com/en-us/entra/identity/users/users-search-enhanced ; https://learn.microsoft.com/en-us/intune/device-management/overview .
