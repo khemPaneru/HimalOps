@@ -2,7 +2,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
 html=(root/'index.html').read_text().replace('<link rel="stylesheet" href="styles.css">','<style>'+(root/'styles.css').read_text()+'</style>')
-for n in ['app.js','cloud.js','enterprise.js','himalops.js','operations.js','branding.js','workspace.js','advanced.js','shell.js']:
+for n in ['app.js','cloud.js','enterprise.js','himalops.js','operations.js','branding.js','workspace.js','advanced.js','shell.js','portal-experience.js','fluent-ui.js']:
  html=html.replace(f'<script src="{n}"></script>', '<script>'+(root/n).read_text()+'</script>')
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox']);pg=b.new_page(viewport={'width':1440,'height':900});pg.set_default_timeout(3000);errors=[];pg.on('pageerror',lambda e:errors.append(str(e)));pg.set_content(html);assert not errors,errors
@@ -29,3 +29,4 @@ with sync_playwright() as p:
  e("lab().sessions.push({id:'test-session',user:'u1',app:'Microsoft 365',device:'d1',created:now(),expires:new Date(Date.now()+3600000).toISOString(),persistence:'Never persistent',labOffset:0})");nav('Entra','Session access test');pg.locator('[data-action="adv:time:60"]').click();assert e("sessionState(lab().sessions.at(-1))")=='Reauthentication required';pg.locator('[data-action="adv:browser:test-session"]').click();assert e("lab().sessions.at(-1).revoked")
  count=e('(()=>{let n=0;for(let [p,ls] of Object.entries(portals))for(let [t] of ls){portal=p;go(t);n++}return n})()');assert not errors,errors
  nav('Microsoft 365','Home');pg.screenshot(path='/mnt/data/HimalOps-v7-preview.png');print('PASS',count,'pages;',e('shCatalog.length'),'cmdlets; approval, EPM, ESP, remediation, tunnel, scoped RBAC, shell, Graph, session tests');b.close()
+

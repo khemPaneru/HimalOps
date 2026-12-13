@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 import os,json
 root=Path(__file__).resolve().parents[1]
 html=(root/'index.html').read_text().replace('<link rel="stylesheet" href="styles.css">','<style>'+(root/'styles.css').read_text()+'</style>')
-for n in ['app.js','cloud.js','enterprise.js','himalops.js','operations.js','branding.js','workspace.js','advanced.js','shell.js']:
+for n in ['app.js','cloud.js','enterprise.js','himalops.js','operations.js','branding.js','workspace.js','advanced.js','shell.js','portal-experience.js','fluent-ui.js']:
  html=html.replace(f'<script src="{n}"></script>', '<script>'+(root/n).read_text()+'</script>')
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),headless=True,args=['--no-sandbox']);pg=b.new_page(viewport={'width':1400,'height':900});errors=[];pg.on('pageerror',lambda e:errors.append(str(e)));pg.set_content(html)
@@ -35,3 +35,4 @@ with sync_playwright() as p:
   for page in ls:pg.evaluate("([p,t])=>{portal=p;go(t)}",[portal,page]);count+=1
  assert not errors,errors
  print('PASS:',count,'navigation entries; user/mailbox creation, CA request and separate review, self-approval prevention, audit attribution, Windows compliance, catalog remediation, device join restriction, MFA targeting, rejection, CA compliance enforcement, update ring deferral and restart, role assignment approval, device wipe approval.');b.close()
+

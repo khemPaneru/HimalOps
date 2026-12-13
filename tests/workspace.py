@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 import json,os
 root=Path(__file__).resolve().parents[1]
 html=(root/'index.html').read_text().replace('<link rel="stylesheet" href="styles.css">','<style>'+(root/'styles.css').read_text()+'</style>')
-for n in ['app.js','cloud.js','enterprise.js','himalops.js','operations.js','branding.js','workspace.js','advanced.js','shell.js']:
+for n in ['app.js','cloud.js','enterprise.js','himalops.js','operations.js','branding.js','workspace.js','advanced.js','shell.js','portal-experience.js','fluent-ui.js']:
  html=html.replace(f'<script src="{n}"></script>', '<script>'+(root/n).read_text()+'</script>')
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox']);pg=b.new_page(viewport={'width':1440,'height':900});pg.set_default_timeout(4000);errors=[];pg.on('pageerror',lambda e:errors.append(str(e)));pg.set_content(html);assert not errors,errors
@@ -23,3 +23,4 @@ with sync_playwright() as p:
  nav('Entra','Conditional Access');pg.locator('[data-action="new:policies"]').click();f('name').fill('V6 Test CA');f('scope').select_option('All users');f('state').select_option('On');submit();f('reason').fill('Test change review');submit();assert pg.evaluate('ops().requests.at(-1).state')=='Pending';r=pg.evaluate('ops().requests.at(-1).id');pg.locator('[data-action="ops:review:'+r+'"]').click();assert pg.locator('#ops-decision').count()==0;pg.select_option('#operator','u7');pg.locator('[data-action="ops:review:'+r+'"]').click();f('decision').select_option('Approve');f('note').fill('Reviewed test');submit();assert pg.evaluate('ops().requests.at(-1).state')=='Applied'
  count=pg.evaluate('(()=>{let n=0;for(let [p,ls] of Object.entries(portals))for(let [t] of ls){portal=p;go(t);n++}return n})()');assert not errors,errors
  print('PASS',count,'pages, workforce, wizard, mailbox, profile, group, license, global search, device blade, approval');b.close()
+
